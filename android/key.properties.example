@@ -1,0 +1,6 @@
+# Exemple — copier vers android/key.properties et remplir.
+# Ne jamais committer android/key.properties ni le keystore.
+storePassword=VOTRE_MOT_DE_PASSE_STORE
+keyPassword=VOTRE_MOT_DE_PASSE_CLE
+keyAlias=hors-carte
+storeFile=upload-keystore.jks
