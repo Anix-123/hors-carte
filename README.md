@@ -76,6 +76,21 @@ La version release est signée avec une clé de publication locale, et non avec 
 
 Sauvegardez ces deux fichiers dans un lieu sûr et privé. Sans cette clé, il est impossible de publier une mise à jour avec la même identité. Ne partagez que l’APK. Si `android/key.properties` est absent, la compilation release s’arrête avec un message explicite.
 
+### Workflow GitHub Actions
+
+Le workflow `.github/workflows/release-apk.yml` compile l’APK release signé, vérifie sa signature et l’attache à la release GitHub. Il se lance quand une release est publiée, ou à la demande depuis l’onglet **Actions** (workflow « Release APK signé », tag `v1.0.0` par défaut).
+
+Ajoutez ces secrets dans **Settings → Secrets and variables → Actions** :
+
+| Secret | Contenu |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | Fichier `upload-keystore.jks` encodé en base64 (`base64 -w0 android/app/upload-keystore.jks`) |
+| `ANDROID_KEY_ALIAS` | Valeur de `keyAlias` |
+| `ANDROID_KEYSTORE_PASSWORD` | Valeur de `storePassword` |
+| `ANDROID_KEY_PASSWORD` | Valeur de `keyPassword` |
+
+La clé n’est jamais versionnée : elle est restaurée temporairement sur le runner, puis supprimée avec la machine virtuelle.
+
 ## Utiliser le hors-ligne
 
 1. Ouvrir l’onglet **Carte** et se placer sur la zone à emporter.
