@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Hors-Carte : cadrez une zone, téléchargez-la et retrouvez votre position GPS exacte, même sans réseau.">
+  <meta name="theme-color" content="#173F35">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Hors-Carte">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Hors-Carte — Carte hors ligne & GPS</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0B211C;
+    }
+    #hors-carte-chargement {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: #0B211C;
+      color: #FEFCF7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      z-index: 10;
+    }
+    #hors-carte-chargement .marque {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+    #hors-carte-chargement .pouls {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(254, 252, 247, 0.2);
+      border-top-color: #E95D2A;
+      animation: tour 0.9s linear infinite;
+    }
+    @keyframes tour { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div id="hors-carte-chargement">
+    <div class="pouls"></div>
+    <div class="marque">HORS-CARTE</div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var chargement = document.getElementById('hors-carte-chargement');
+      if (chargement) chargement.remove();
+    });
+  </script>
+</body>
+</html>
